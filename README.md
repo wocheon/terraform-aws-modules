@@ -5,7 +5,7 @@
 ├── 리소스 별 Root 모듈
 │   ├── main.tf
 │   ├── terraform_command.sh
-│   ├── terraform.tfvars
+│   ├── terraform.tfvars.example
 │   └── variables.tf
 └── modules
 │   ├── AWS 모듈 #1
@@ -25,7 +25,9 @@
     - 각 파일 용도
         - `main.tf` :  modules 안에 정의된 하위 모듈들을 호출
         - `varialbes.tf` : Root 모듈에서 사용하는 변수들을 정의하는 파일
-        - `terraform.tfvars` : variables.tf에서 정의한 변수들에 대해 실제 값을 할당하는 파일
+        - `terraform.tfvars.example` : variables.tf에서 정의한 변수들의 값 예시 파일
+            - `cp terraform.tfvars.example terraform.tfvars`로 복사한 뒤 실제 값을 입력
+            - `terraform.tfvars`는 계정 리소스 정보가 들어가므로 `.gitignore`로 커밋하지 않음
         - `terraform_command.sh` : terraform 커맨드 실행시 --var_file 옵션을 자동할당하여 사용할 수 있는 스크립트             
             - plan/apply/destroy 시 사용 가능
             - `terraform init` 별도 실행 필요
